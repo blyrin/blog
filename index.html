@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>布铃酱的点心铺 · blyrin.cn</title>
+    <meta name="description" content="布铃酱的个人主页与友情链接" />
+    <meta name="keywords" content="布铃酱,点心铺,blyrin,个人主页,友情链接,博客" />
+    <meta name="author" content="blyrin" />
+    <meta name="theme-color" content="#0a0b10" />
+
+    <meta property="og:title" content="布铃酱的点心铺 · blyrin.cn" />
+    <meta property="og:description" content="布铃酱的个人主页与友情链接" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://blyrin.cn" />
+    <meta property="og:image" content="home-logo.webp" />
+
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+
+    <script>
+      (() => {
+        let stored = "";
+        try {
+          stored = localStorage.getItem("blyrin_theme") ?? "";
+        } catch {}
+        const dark = stored
+          ? stored === "dark"
+          : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      })();
+    </script>
+
+    <script>
+      (() => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        document.documentElement.classList.add("is-preparing");
+        setTimeout(() => document.documentElement.classList.remove("is-preparing"), 3000);
+      })();
+    </script>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="5" />
+        <path
+          d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+        />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="13" height="13" rx="2" />
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M7 17 17 7M7 7h10v10" />
+      </symbol>
+    </svg>
+
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <div class="app-container">
+      <section class="hero-section" data-section>
+        <div class="avatar-wrapper" data-frame="头像">
+          <img src="home-logo.webp" alt="布铃酱" class="avatar-img" width="120" height="120" />
+        </div>
+
+        <h1 class="hero-title" data-type>布铃酱的点心铺</h1>
+
+        <svg class="hero-underline" data-draw viewBox="0 0 300 16" aria-hidden="true">
+          <path d="M3 11c46-7 96-9 148-6 44 2 82 5 146 2" />
+        </svg>
+
+        <div class="hero-chips" data-frame-group>
+          <button
+            class="icon-btn magnetic-target"
+            data-frame="主题"
+            id="theme-toggle-btn"
+            title="切换深色/浅色外观"
+            aria-label="切换主题"
+          >
+            <svg id="icon-sun" viewBox="0 0 24 24"><use href="#i-sun" /></svg>
+            <svg id="icon-moon" viewBox="0 0 24 24" style="display: none">
+              <use href="#i-moon" />
+            </svg>
+          </button>
+
+          <button class="chip-link" id="domain-copy-chip" data-frame="域名" title="点击复制域名">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path
+                d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+              />
+            </svg>
+            <span>blyrin.cn</span>
+            <svg class="chip-copy-icon"><use href="#i-copy" /></svg>
+          </button>
+
+          <a
+            href="https://github.com/blyrin"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="chip-link"
+            data-frame="GitHub"
+            title="在 GitHub 上关注布铃酱"
+          >
+            <svg class="fill-icon" viewBox="0 0 24 24">
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"
+              />
+            </svg>
+            <span>GitHub @blyrin</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="friends-section" id="friends" data-section>
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <div class="section-icon" data-frame="图标">
+              <svg viewBox="0 0 24 24">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+              </svg>
+            </div>
+            <h2 class="section-title">
+              <span class="marker" data-highlight="sweep">友情链接</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="friends-grid" id="friends-grid">
+          <a
+            href="https://lys2021.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="friend-card"
+            data-frame-group
+          >
+            <div class="card-avatar-wrap" data-frame="头像">
+              <img
+                src="https://avatars.githubusercontent.com/u/91442300?s=68"
+                alt="HAUE_LYS"
+                class="card-avatar"
+                width="48"
+                height="48"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title" data-frame="标题">HAUE_LYS' Blog</div>
+              <div class="card-domain" data-frame="域名">lys2021.com</div>
+            </div>
+            <div class="card-actions" data-frame="操作">
+              <button
+                class="card-action-btn copy-link-btn"
+                data-url="https://lys2021.com/"
+                title="复制链接"
+                aria-label="复制链接"
+              >
+                <svg><use href="#i-copy" /></svg>
+              </button>
+              <div class="card-action-btn" title="访问网站">
+                <svg><use href="#i-arrow" /></svg>
+              </div>
+            </div>
+          </a>
+
+          <a
+            href="https://www.qiuyingtyan.top/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="friend-card"
+            data-frame-group
+          >
+            <div class="card-avatar-wrap" data-frame="头像">
+              <img
+                src="https://oss.itbaima.cn/hub/273/image-20241101kqbxrg9mz.jpeg"
+                alt="秋萤"
+                class="card-avatar"
+                width="48"
+                height="48"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title" data-frame="标题">秋秋的点心铺</div>
+              <div class="card-domain" data-frame="域名">qiuyingtyan.top</div>
+            </div>
+            <div class="card-actions" data-frame="操作">
+              <button
+                class="card-action-btn copy-link-btn"
+                data-url="https://www.qiuyingtyan.top/"
+                title="复制链接"
+                aria-label="复制链接"
+              >
+                <svg><use href="#i-copy" /></svg>
+              </button>
+              <div class="card-action-btn" title="访问网站">
+                <svg><use href="#i-arrow" /></svg>
+              </div>
+            </div>
+          </a>
+
+          <a
+            href="https://akagiyui.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="friend-card"
+            data-frame-group
+          >
+            <div class="card-avatar-wrap" data-frame="头像">
+              <img
+                src="https://avatars.githubusercontent.com/u/39934721?s=68"
+                alt="赤城"
+                class="card-avatar"
+                width="48"
+                height="48"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title" data-frame="标题">赤城的部落格</div>
+              <div class="card-domain" data-frame="域名">akagiyui.com</div>
+            </div>
+            <div class="card-actions" data-frame="操作">
+              <button
+                class="card-action-btn copy-link-btn"
+                data-url="https://akagiyui.com/"
+                title="复制链接"
+                aria-label="复制链接"
+              >
+                <svg><use href="#i-copy" /></svg>
+              </button>
+              <div class="card-action-btn" title="访问网站">
+                <svg><use href="#i-arrow" /></svg>
+              </div>
+            </div>
+          </a>
+
+          <a
+            href="https://stazxr.cn/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="friend-card"
+            data-frame-group
+          >
+            <div class="card-avatar-wrap" data-frame="头像">
+              <img
+                src="https://gcore.jsdelivr.net/gh/talentestors/cdn@latest/img/custom/avatar.jpg"
+                alt="終わり群星"
+                class="card-avatar"
+                width="48"
+                height="48"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title" data-frame="标题">終わり群星</div>
+              <div class="card-domain" data-frame="域名">stazxr.cn</div>
+            </div>
+            <div class="card-actions" data-frame="操作">
+              <button
+                class="card-action-btn copy-link-btn"
+                data-url="https://stazxr.cn/"
+                title="复制链接"
+                aria-label="复制链接"
+              >
+                <svg><use href="#i-copy" /></svg>
+              </button>
+              <div class="card-action-btn" title="访问网站">
+                <svg><use href="#i-arrow" /></svg>
+              </div>
+            </div>
+          </a>
+
+          <a
+            href="https://jinze.me0w00f.tech/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="friend-card"
+            data-frame-group
+          >
+            <div class="card-avatar-wrap" data-frame="头像">
+              <img
+                src="https://oss.itbaima.cn/hub/38/image-20241122rka3vk1hp.jpeg"
+                alt="Jinze"
+                class="card-avatar"
+                width="48"
+                height="48"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title" data-frame="标题">Jinze 's Blog</div>
+              <div class="card-domain" data-frame="域名">jinze.me0w00f.tech</div>
+            </div>
+            <div class="card-actions" data-frame="操作">
+              <button
+                class="card-action-btn copy-link-btn"
+                data-url="https://jinze.me0w00f.tech/"
+                title="复制链接"
+                aria-label="复制链接"
+              >
+                <svg><use href="#i-copy" /></svg>
+              </button>
+              <div class="card-action-btn" title="访问网站">
+                <svg><use href="#i-arrow" /></svg>
+              </div>
+            </div>
+          </a>
+
+          <a
+            href="https://dropthechains.github.io/Chains-Space/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="friend-card"
+            data-frame-group
+          >
+            <div class="card-avatar-wrap" data-frame="头像">
+              <img
+                src="https://avatars.githubusercontent.com/u/57125016?s=68"
+                alt="Chains"
+                class="card-avatar"
+                width="48"
+                height="48"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title" data-frame="标题">Chains Space</div>
+              <div class="card-domain" data-frame="域名">dropthechains.github.io</div>
+            </div>
+            <div class="card-actions" data-frame="操作">
+              <button
+                class="card-action-btn copy-link-btn"
+                data-url="https://dropthechains.github.io/Chains-Space/"
+                title="复制链接"
+                aria-label="复制链接"
+              >
+                <svg><use href="#i-copy" /></svg>
+              </button>
+              <div class="card-action-btn" title="访问网站">
+                <svg><use href="#i-arrow" /></svg>
+              </div>
+            </div>
+          </a>
+
+          <a
+            href="https://blog.zwanan.top"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="friend-card"
+            data-frame-group
+          >
+            <div class="card-avatar-wrap" data-frame="头像">
+              <img
+                src="https://avatars.githubusercontent.com/u/92927055?s=68"
+                alt="Zwanan"
+                class="card-avatar"
+                width="48"
+                height="48"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title" data-frame="标题">Zwanan's Blog</div>
+              <div class="card-domain" data-frame="域名">blog.zwanan.top</div>
+            </div>
+            <div class="card-actions" data-frame="操作">
+              <button
+                class="card-action-btn copy-link-btn"
+                data-url="https://blog.zwanan.top"
+                title="复制链接"
+                aria-label="复制链接"
+              >
+                <svg><use href="#i-copy" /></svg>
+              </button>
+              <div class="card-action-btn" title="访问网站">
+                <svg><use href="#i-arrow" /></svg>
+              </div>
+            </div>
+          </a>
+
+          <a
+            href="https://www.yumeyuka.moe"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="friend-card"
+            data-frame-group
+          >
+            <div class="card-avatar-wrap" data-frame="头像">
+              <img
+                src="https://avatars.githubusercontent.com/u/125112916?s=68"
+                alt="梦璃魔女"
+                class="card-avatar"
+                width="48"
+                height="48"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title" data-frame="标题">梦璃魔女的魔法笔记</div>
+              <div class="card-domain" data-frame="域名">yumeyuka.moe</div>
+            </div>
+            <div class="card-actions" data-frame="操作">
+              <button
+                class="card-action-btn copy-link-btn"
+                data-url="https://www.yumeyuka.moe"
+                title="复制链接"
+                aria-label="复制链接"
+              >
+                <svg><use href="#i-copy" /></svg>
+              </button>
+              <div class="card-action-btn" title="访问网站">
+                <svg><use href="#i-arrow" /></svg>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div>© <a href="https://blyrin.cn" class="footer-link">布铃酱的点心铺</a></div>
+      </footer>
+    </div>
+
+    <script src="cursors.js" defer></script>
+    <script src="script.js" defer></script>
+  </body>
+</html>
